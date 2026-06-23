@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MrDetectionPortal | Fake Job Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="navbar">
+      <div class="brand">
+        <div class="brand-mark">MR</div>
+        <div>
+          <h1>MrDetectionPortal</h1>
+          <p>Fake Job Posting Detection System</p>
+        </div>
+      </div>
+      <div class="status-pill {{ 'ready' if model_ready else 'fallback' }}">
+        {{ 'ML Model Ready' if model_ready else 'Fallback Mode' }}
+      </div>
+    </nav>
+
+    <header class="hero">
+      <section class="hero-copy">
+        <p class="eyebrow">AI + NLP mini project</p>
+        <h2>Detect risky job posts before you trust them.</h2>
+        <p class="hero-text">
+          Paste job details below. The portal checks the post using a trained machine-learning model
+          when available, or a safe fallback detector before training.
+        </p>
+        <div class="hero-actions">
+          <button id="fillReal" class="secondary-btn" type="button">Try Real Example</button>
+          <button id="fillFake" class="secondary-btn danger" type="button">Try Fake Example</button>
+        </div>
+      </section>
+
+      <section class="hero-card">
+        <span class="card-label">Project Dataset</span>
+        <h3>Real / Fake Job Posting Prediction</h3>
+        <p>
+          Uses job title, company profile, description, requirements, benefits, and metadata
+          such as company logo, questions, and telecommuting.
+        </p>
+        <div class="mini-grid">
+          <div><strong>Target</strong><span>fraudulent</span></div>
+          <div><strong>Model</strong><span>TF-IDF + Logistic Regression</span></div>
+          <div><strong>Output</strong><span>Risk score</span></div>
+        </div>
+      </section>
+    </header>
+
+    <main class="main-grid">
+      <form id="jobForm" class="form-card">
+        <div class="section-title">
+          <h3>Job Posting Details</h3>
+          <p>Fill the visible job information and click analyze.</p>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            Job Title
+            <input name="title" placeholder="Example: Software Developer Intern" required />
+          </label>
+          <label>
+            Location
+            <input name="location" placeholder="Example: India, Hyderabad" />
+          </label>
+          <label>
+            Department
+            <input name="department" placeholder="Example: Engineering" />
+          </label>
+          <label>
+            Salary Range
+            <input name="salary_range" placeholder="Example: 300000-600000" />
+          </label>
+          <label>
+            Employment Type
+            <select name="employment_type">
+              <option value="">Select</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Temporary</option>
+              <option>Internship</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Required Experience
+            <input name="required_experience" placeholder="Example: Entry level" />
+          </label>
+          <label>
+            Required Education
+            <input name="required_education" placeholder="Example: Bachelor's Degree" />
+          </label>
+          <label>
+            Industry
+            <input name="industry" placeholder="Example: Information Technology" />
+          </label>
+          <label>
+            Function
+            <input name="function" placeholder="Example: Engineering" />
+          </label>
+        </div>
+
+        <label>
+          Company Profile
+          <textarea name="company_profile" placeholder="Write the company background here..."></textarea>
+        </label>
+        <label>
+          Job Description
+          <textarea name="description" placeholder="Paste job description here..." required></textarea>
+        </label>
+        <label>
+          Requirements
+          <textarea name="requirements" placeholder="Paste skills, qualifications, experience..."></textarea>
+        </label>
+        <label>
+          Benefits
+          <textarea name="benefits" placeholder="Paste benefits/perks..."></textarea>
+        </label>
+
+        <div class="switch-grid">
+          <label>
+            Telecommuting / Remote?
+            <select name="telecommuting">
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </label>
+          <label>
+            Company Logo Present?
+            <select name="has_company_logo">
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </label>
+          <label>
+            Screening Questions Present?
+            <select name="has_questions">
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="primary-btn" type="submit">Analyze Job Post</button>
+      </form>
+
+      <aside class="result-card">
+        <div class="section-title">
+          <h3>Prediction Result</h3>
+          <p>Your result will appear here.</p>
+        </div>
+        <div id="resultBox" class="empty-state">
+          <div class="pulse-icon">?</div>
+          <h4>No analysis yet</h4>
+          <p>Enter a job post and click analyze to see the fake-job risk score.</p>
+        </div>
+
+        <div class="tips-box">
+          <h4>Safety reminder</h4>
+          <p>
+            Never pay money for a job offer. Verify the company website, official email domain,
+            recruiter profile, and interview process before sharing personal documents.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>MrDetectionPortal</span>
+      <strong>Powered by Mahankali Ranadheer</strong>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
